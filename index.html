@@ -120,7 +120,7 @@ function shower(moveFocus = false) {
   destroyTimer = setTimeout(() => {
     destroy.hidden = false;
     if (moveFocus) destroy.focus({preventScroll: true});
-  }, 2000);
+  }, 5000);
   status.textContent = 'HAPPY BIRTHDAY MISHAU!';
   // Dense, overlapping cells guarantee a screen full of emojis without an endless loop.
   const cell = width < 600 ? 36 : 46;
