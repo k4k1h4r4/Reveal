@@ -2,199 +2,190 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title></title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A little birthday surprise for Mishau. Tap the blinking letters.">
+<title>Reveal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
-
-*, *::before, *::after {
-  margin: 0; padding: 0; box-sizing: border-box;
-}
-
-html, body {
-  width: 100%; height: 100%;
-  overflow: hidden;
-  background: #ffffff;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* ── Background photo ── */
-#bg {
-  position: fixed; inset: 0;
-  background: url('images/Couple.jfif') center center / cover no-repeat;
-  opacity: 0;
-  transition: opacity 3s ease;
-  z-index: 0;
-}
-#bg.visible { opacity: 1; }
-
-/* ── Phrase block ── */
-#phrase {
-  position: fixed;
-  top: clamp(28px, 8vh, 60px);
-  left: 0; right: 0;
-  padding: 0 16px;
-  text-align: center;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(40px, 9.5vw, 58px);
-  letter-spacing: 0.12em;
-  line-height: 1.3;
-  color: #111111;
-  z-index: 10;
-  transition: color 2.5s ease, text-shadow 2.5s ease;
-}
-
-#phrase.lit {
-  color: #ffffff;
-  text-shadow:
-    0 2px 8px rgba(0,0,0,0.6),
-    0 6px 28px rgba(0,0,0,0.4);
-}
-
-/* Base character — invisible but holds its layout space */
-.char {
-  display: inline;
-  opacity: 0;
-  pointer-events: none;
-  cursor: default;
-  transition: opacity 0.3s ease;
-}
-
-/* Fully tapped — solid */
-.char.revealed {
-  opacity: 1;
-}
-
-/* Currently blinking — tappable */
-.char.active {
-  opacity: 1;
-  pointer-events: auto;
-  cursor: pointer;
-  animation: slowblink 1.8s ease-in-out infinite;
-  padding: 10px 5px;
-  margin: -10px -5px;
-  position: relative;
-  z-index: 11;
-}
-
-@keyframes slowblink {
-  0%,  45% { opacity: 1;    }
-  50%       { opacity: 0.04; }
-  55%, 100% { opacity: 1;    }
-}
-
-/* ── Intro "L" ── */
-#start-letter {
-  position: fixed;
-  left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(80px, 26vw, 140px);
-  color: #111111;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: pointer;
-  z-index: 20;
-  animation: slowblink 1.8s ease-in-out infinite;
-}
-
-#start-letter.gone { display: none; }
-
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: white; }
+body { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#party { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+#phrase { position: fixed; top: clamp(28px, 8vh, 60px); left: 0; right: 0; padding: 0 12px; text-align: center; font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; font-size: clamp(43.2px, 11.4vw, 76.8px); letter-spacing: .12em; line-height: 1.4; color: #111; z-index: 10; }
+.word { white-space: nowrap; }
+.char, #start { font: inherit; color: inherit; border: 0; background: transparent; border-radius: 4px; }
+.char { display: inline-block; padding: 8px 2px; margin: -8px -2px; letter-spacing: inherit; opacity: 0; pointer-events: none; vertical-align: baseline; }
+.char.revealed { opacity: 1; }
+.char.active { opacity: 1; cursor: pointer; pointer-events: auto; animation: blink 1.8s ease-in-out infinite; }
+button:focus-visible, a:focus-visible { outline: 2px solid #a342a7; outline-offset: 5px; }
+#start { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 16px 24px; font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; font-size: clamp(96px, 31.2vw, 168px); cursor: pointer; z-index: 20; animation: blink 1.8s ease-in-out infinite; }
+.char, #start { -webkit-text-stroke: 3px #fff; paint-order: stroke fill; }
+#start[hidden] { display: none; }
+#phrase.complete { text-shadow: 0 0 3px white, 0 0 8px white, 0 2px 14px white, 0 0 24px white; }
+#destroy { position: fixed; bottom: calc(20vh + max(20px, env(safe-area-inset-bottom))); left: 50%; transform: translateX(-50%) rotate(-2deg); z-index: 20; border: 3px solid #111; border-radius: 5px; background: #e53935; color: #fff; padding: 14px 28px; font: 24px 'Black Ops One', Impact, fantasy; letter-spacing: .08em; text-decoration: none; box-shadow: 4px 4px 0 #111; cursor: pointer; }
+#destroy:hover { background: #c62828; }
+#destroy[hidden] { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes blink { 0%, 45%, 100% { opacity: 1; } 50% { opacity: .08; } 55% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .char.active, #start { animation: none; text-decoration: underline; text-underline-offset: .15em; } }
 </style>
 </head>
 <body>
-
-<div id="bg"></div>
-<div id="phrase"></div>
-<div id="start-letter">L</div>
-
+<canvas id="party" aria-hidden="true"></canvas>
+<main id="phrase" aria-label="Birthday message"></main>
+<button id="start" aria-label="Reveal the first H and start the birthday surprise">H</button>
+<p id="status" class="sr-only" role="status" aria-live="polite">Tap the blinking H to begin. Then tap each blinking letter.</p>
+<a id="destroy" href="https://destroy.spritefusion.com/?url=https%3A%2F%2Fk4k1h4r4.github.io%2FReveal%2F%3Ffinished%3D1" hidden>DESTROY</a>
 <script>
-const PHRASE    = "YOU ARE BEAUTIFUL\nYOU ARE LOVED";
-const phraseEl  = document.getElementById('phrase');
-const startEl   = document.getElementById('start-letter');
-const bgEl      = document.getElementById('bg');
-
-// ── Build phrase DOM ──────────────────────────────────────
-// Each non-newline character gets its own <span>.
-// Spaces are always visible (invisible whitespace, needed for layout).
-// Letters start at opacity 0 until activated or revealed.
-
-const pool = [];   // tappable char objects: { el }
-
-let lineDiv = document.createElement('div');
-phraseEl.appendChild(lineDiv);
-
-PHRASE.split('').forEach(ch => {
-  if (ch === '\n') {
-    lineDiv = document.createElement('div');
-    phraseEl.appendChild(lineDiv);
-    return;
+'use strict';
+const WORDS = ['HAPPY', 'BIRTHDAY', 'MISHAU'];
+const EMOJIS = ['🎈','🎉','🎊','🎂','🥳','🎁','🍰','🪅'];
+const phrase = document.getElementById('phrase');
+const start = document.getElementById('start');
+const destroy = document.getElementById('destroy');
+const status = document.getElementById('status');
+const canvas = document.getElementById('party');
+const ctx = canvas.getContext('2d');
+// Render each color glyph once, then animate inexpensive image copies.
+const sprites = new Map(EMOJIS.map(emoji => {
+  const sprite = document.createElement('canvas'); sprite.width = 160; sprite.height = 160;
+  const brush = sprite.getContext('2d');
+  brush.font = '112px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+  brush.textAlign = 'center'; brush.textBaseline = 'middle'; brush.fillText(emoji, 80, 80);
+  return [emoji, sprite];
+}));
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let letters = [], remaining = [], clicks = 0, active = null, particles = [];
+let width = innerWidth, height = innerHeight, frame = 0, lastTime = 0, finale = false;
+let destroyTimer = null;
+const random = (low, high) => low + Math.random() * (high - low);
+function resize() {
+  const oldWidth = width, oldHeight = height;
+  width = innerWidth; height = innerHeight;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (const p of particles) {
+    p.x *= width / oldWidth; p.y *= height / oldHeight;
+    p.targetX *= width / oldWidth; p.targetY *= height / oldHeight;
+    if (p.cover) p.size *= Math.max(width / oldWidth, height / oldHeight);
   }
-
-  const span = document.createElement('span');
-  span.className = 'char';
-  span.textContent = (ch === ' ') ? '\u00A0' : ch;
-
-  if (ch === ' ') {
-    span.classList.add('revealed');
-  } else {
-    pool.push({ el: span });
+  draw();
+}
+function draw() {
+  ctx.clearRect(0, 0, width, height);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const p of particles) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
+    const extent = p.size * 160 / 112;
+    ctx.drawImage(sprites.get(p.emoji), -extent / 2, -extent / 2, extent, extent); ctx.restore();
   }
-
-  lineDiv.appendChild(span);
+}
+function animate(now) {
+  const dt = Math.min((now - (lastTime || now)) / 1000, .05); lastTime = now;
+  let moving = false;
+  for (const p of particles) {
+    if (p.settled) continue;
+    moving = true;
+    p.y += p.speed * dt;
+    p.x = p.targetX + Math.sin(p.y / 90 + p.phase) * p.sway;
+    p.angle += p.spin * dt;
+    if (p.y >= p.targetY) {
+      p.y = p.targetY; p.x = p.targetX; p.settled = true;
+      if (p.cover) p.angle = p.restAngle;
+    }
+  }
+  draw(); frame = moving ? requestAnimationFrame(animate) : 0;
+  if (!moving) lastTime = 0;
+}
+function wake() { if (!frame) frame = requestAnimationFrame(animate); }
+function addEmoji(targetX, targetY, size, delay = 0, cover = false) {
+  const p = {
+    emoji: EMOJIS[Math.floor(Math.random() * EMOJIS.length)],
+    x: targetX, y: -size - delay, targetX, targetY, size, cover,
+    speed: reducedMotion.matches ? height * 2 : random(150, 300),
+    phase: random(0, Math.PI * 2), sway: cover ? 8 : random(8, 24),
+    angle: random(-.3, .3), restAngle: random(-.25, .25), spin: random(-.5, .5), settled: false
+  };
+  particles.push(p);
+}
+function drop(count) {
+  for (let i = 0; i < count; i++) addEmoji(random(22, Math.max(22, width - 22)), height - random(16, 38), random(30, 46), i * 24);
+  wake();
+}
+function shower(moveFocus = false) {
+  finale = true; phrase.classList.add('complete');
+  clearTimeout(destroyTimer);
+  destroyTimer = setTimeout(() => {
+    destroy.hidden = false;
+    if (moveFocus) destroy.focus({preventScroll: true});
+  }, 2000);
+  status.textContent = 'HAPPY BIRTHDAY MISHAU!';
+  // Dense, overlapping cells guarantee a screen full of emojis without an endless loop.
+  const cell = width < 600 ? 36 : 46;
+  const cols = Math.ceil(width / cell), rows = Math.ceil(height / cell);
+  for (let row = rows - 1; row >= 0; row--) {
+    for (let col = 0; col < cols; col++) {
+      addEmoji((col + .5) * width / cols + random(-3, 3), (row + .5) * height / rows,
+        cell * 1.65, (rows - row) * 65 + random(0, 240), true);
+    }
+  }
+  wake();
+}
+function chooseNext(moveFocus) {
+  if (!remaining.length) { active = null; shower(moveFocus); return; }
+  active = remaining[Math.floor(Math.random() * remaining.length)];
+  active.disabled = false; active.classList.add('active');
+  active.setAttribute('aria-label', `Reveal ${active.textContent}, letter ${clicks + 1} of ${letters.length}`);
+  if (moveFocus) active.focus({preventScroll: true});
+}
+function reveal(letter, moveFocus) {
+  if (finale || !remaining.includes(letter)) return;
+  letter.classList.remove('active'); letter.classList.add('revealed'); letter.disabled = true;
+  remaining.splice(remaining.indexOf(letter), 1); clicks++;
+  drop(clicks); chooseNext(moveFocus);
+}
+function reset() {
+  clearTimeout(destroyTimer); destroyTimer = null;
+  cancelAnimationFrame(frame); frame = 0; lastTime = 0;
+  particles = []; letters = []; clicks = 0; active = null; finale = false;
+  phrase.replaceChildren(); phrase.classList.remove('complete');
+  start.hidden = false; destroy.hidden = true;
+  status.textContent = 'Tap the blinking H to begin. Then tap each blinking letter.';
+  WORDS.forEach((word, index) => {
+    const line = document.createElement('div'); line.className = 'word';
+    line.setAttribute('aria-label', word);
+    for (const ch of word) {
+      const button = document.createElement('button'); button.className = 'char';
+      button.textContent = ch; button.disabled = true;
+      button.addEventListener('click', event => {
+        if (button === active) reveal(button, event.detail === 0);
+      });
+      letters.push(button); line.appendChild(button);
+    }
+    phrase.appendChild(line);
+  });
+  remaining = [...letters]; draw();
+}
+start.addEventListener('click', event => {
+  if (start.hidden) return;
+  start.hidden = true; reveal(letters[0], event.detail === 0);
 });
-
-// ── Game state ────────────────────────────────────────────
-let remaining = [...pool];
-let activeItem = null;
-
-// ── Activate a random unrevealed letter ──────────────────
-function activateRandom() {
-  if (remaining.length === 0) {
-    setTimeout(() => {
-      bgEl.classList.add('visible');
-      phraseEl.classList.add('lit');
-    }, 300);
-    return;
+addEventListener('resize', resize);
+reset(); resize();
+// Spritefusion opens a fresh URL, so reconstruct the finished scene immediately.
+if (new URLSearchParams(location.search).get('finished') === '1') {
+  start.hidden = true;
+  for (const letter of letters) letter.classList.add('revealed');
+  clicks = letters.length; remaining = []; active = null;
+  shower();
+  cancelAnimationFrame(frame); frame = 0; lastTime = 0;
+  for (const p of particles) {
+    p.x = p.targetX; p.y = p.targetY; p.angle = p.restAngle; p.settled = true;
   }
-
-  const idx  = Math.floor(Math.random() * remaining.length);
-  const item = remaining[idx];
-
-  item.el.classList.add('active');
-  activeItem = item;
-
-  function handleTap(e) {
-    e.preventDefault();
-    item.el.removeEventListener('touchend', handleTap);
-    item.el.removeEventListener('click',    handleTap);
-
-    item.el.classList.remove('active');
-    item.el.classList.add('revealed');
-
-    const i = remaining.indexOf(item);
-    if (i > -1) remaining.splice(i, 1);
-
-    activateRandom();
-  }
-
-  item.el.addEventListener('touchend', handleTap, { passive: false });
-  item.el.addEventListener('click',    handleTap);
+  draw();
 }
-
-// ── Intro "L" tap ─────────────────────────────────────────
-function startGame(e) {
-  e.preventDefault();
-  startEl.removeEventListener('touchend', startGame);
-  startEl.removeEventListener('click',    startGame);
-  startEl.classList.add('gone');
-  activateRandom();
-}
-
-startEl.addEventListener('touchend', startGame, { passive: false });
-startEl.addEventListener('click',    startGame);
 </script>
 </body>
 </html>
